@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuzeytepe Saray Künefe · Antakya</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kuzeytepe Saray Künefe">
+<meta property="og:description" content="Kuzeytepe Saray Künefe, Antakya: Kuzeytepe'de çevre yolu üzerinde, geniş ve ferah bir salon. Kahvaltıdan gece künefesine kadar açığız. Google'da 4,9 puan, 200 yorum.">
+<meta property="og:url" content="https://abdllhcrk.github.io/kuzeytepesaraykunefe/">
+<meta property="og:image" content="https://abdllhcrk.github.io/kuzeytepesaraykunefe/img/tea.jpg">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Kuzeytepe Saray Künefe, Antakya: Kuzeytepe'de çevre yolu üzerinde, geniş ve ferah bir salon. Kahvaltıdan gece künefesine kadar açığız. Google'da 4,9 puan, 200 yorum.">
+<meta name="theme-color" content="#151009">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Art direction "Şerbetin ışığı": night-green ground like the inside of a künefe shop after dark, copper and pistachio as the
+   only accents, photographs lit from the side. One idea per screen. Motion: GSAP + ScrollTrigger, Lenis as the one scroll engine.
+   Photos in img/ are representative stand-ins made for this draft; replace them with the shop's own photos before launch. */
+:root{color-scheme:dark;--bg:#151009;--bg2:#201910;--ink:#f4ecdb;--mute:#a9a28f;--cop:#e2b04a;--pis:#b9c27a;--line:rgba(244,236,219,.13);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1;margin:0;letter-spacing:-.015em;font-optical-sizing:auto}
+em{font-style:italic;color:var(--cop)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1280px,100% - 2*max(5vw,20px));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .3s var(--ease),background .3s,color .3s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
+.btn.c{background:var(--cop);color:#1a0c00}.btn.c:hover{filter:brightness(1.1)}
+.btn.o{border:1px solid rgba(244,236,219,.4)}.btn.o:hover{background:var(--ink);color:var(--bg)}
+.btn svg{width:18px;height:18px;flex:none}
+.u{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--ease)}
+.u:hover{background-size:100% 1px}
+:focus-visible{outline:2px solid var(--pis);outline-offset:3px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pis)}
+.skip{position:absolute;left:-999px;top:10px;z-index:99;background:var(--ink);color:var(--bg);padding:10px 16px}.skip:focus{left:10px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:30;transition:background .5s,transform .5s var(--ease)}
+nav .wrap{display:flex;align-items:center;gap:30px;height:76px}
+nav.solid{background:rgba(21,16,9,.9);backdrop-filter:blur(8px)}
+nav.hide{transform:translateY(-100%)}
+.logo{font:italic 400 25px Fraunces,Georgia,serif;text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+.logo span{color:var(--cop)}
+nav a.u{font-size:14.5px;color:#d8d0bd}
+nav .btn{min-height:42px;padding:0 20px;font-size:14px}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#151009}
+.hero .ph{position:absolute;inset:0;overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:40% 60%}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(21,16,9,.78) 0%,rgba(21,16,9,.25) 38%,rgba(21,16,9,0) 60%),linear-gradient(0deg,rgba(21,16,9,.9) 0%,rgba(21,16,9,0) 30%)}
+.hero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(36px,7vh,84px)}
+.hero h1{font-size:clamp(46px,min(6.6vw,11.5vh),112px);max-width:7.6em;line-height:.98}
+.line{display:block;overflow:hidden;padding-bottom:.06em}
+.line > span{display:block}
+.hero p{max-width:27em;font-size:clamp(16px,1.5vw,19px);color:#e3dac6;margin:26px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{position:absolute;z-index:2;right:max(5vw,20px);bottom:clamp(36px,7vh,84px);display:flex;gap:34px;text-align:right}
+.facts div{font-size:13.5px;color:var(--mute)}
+.facts b{display:block;font:300 clamp(30px,3vw,44px)/1 Fraunces,Georgia,serif;color:var(--ink);margin-bottom:6px}
+
+/* statement: words light up while scrolling */
+.say{padding-block:clamp(110px,16vw,220px)}
+.say p{font:300 clamp(30px,4.4vw,66px)/1.12 Fraunces,Georgia,serif;margin:0;max-width:17em;letter-spacing:-.02em}
+.say .wd{color:rgba(244,236,219,.16);transition:color .2s}
+.say .wd.on{color:var(--ink)}
+.say .wd.hl.on{color:var(--cop);font-style:italic}
+
+/* chapters: pinned, each photo uncovers the last */
+.chap{position:relative}
+.chap .stage{position:relative;height:100svh;overflow:hidden}
+.chap .pic{position:absolute;inset:0;overflow:hidden}
+.chap .pic img{width:100%;height:100%;object-fit:cover}
+.chap .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(21,16,9,.85) 0%,rgba(21,16,9,0) 45%),linear-gradient(90deg,rgba(21,16,9,.5) 0%,rgba(21,16,9,0) 40%)}
+.chap .top{position:absolute;z-index:3;top:clamp(96px,14vh,140px);left:0;right:0}
+.chap .top h2{font-size:clamp(34px,4vw,58px);max-width:10em}
+.chap .panel{position:absolute;z-index:3;left:0;right:0;bottom:clamp(36px,8vh,90px)}
+.chap .txt{display:grid;grid-template-columns:auto minmax(0,30em);gap:clamp(20px,3vw,44px);align-items:end}
+.chap .num{font:300 clamp(80px,11vw,170px)/.8 Fraunces,Georgia,serif;color:var(--cop)}
+.chap h3{font-size:clamp(32px,3.6vw,54px);margin-bottom:12px}
+.chap .txt p{margin:0;color:#e0d7c3;font-size:17px;max-width:28em}
+.chap .bar{position:absolute;z-index:3;right:max(5vw,20px);top:50%;display:flex;flex-direction:column;gap:10px;transform:translateY(-50%)}
+.chap .bar i{display:block;width:2px;height:44px;background:rgba(244,236,219,.2);position:relative;overflow:hidden}
+.chap .bar i b{position:absolute;inset:0;background:var(--cop);transform:scaleY(0);transform-origin:top}
+.chap .item{position:relative}
+.chap.live .item{position:absolute;inset:0}
+.chap:not(.live) .stage{height:auto;overflow:visible}
+.chap:not(.live) .item{height:100svh;min-height:560px}
+.chap:not(.live) .bar{display:none}
+.chap:not(.live) .top{position:relative;top:auto;padding-top:clamp(80px,10vw,140px);padding-bottom:40px}
+
+/* proof */
+.proof{padding-block:clamp(100px,13vw,190px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center}
+.proof .ph{aspect-ratio:4/5;overflow:hidden;border-radius:2px}
+.proof .ph img{width:100%;height:115%;object-fit:cover}
+.big{font:300 clamp(130px,19vw,300px)/.8 Fraunces,Georgia,serif;letter-spacing:-.04em;color:var(--ink)}
+.big span{color:var(--cop)}
+.proof .src{display:flex;gap:16px;align-items:center;margin:26px 0 44px;color:var(--mute);font-size:15px}
+.proof .src .st{color:var(--cop);letter-spacing:3px}
+.proof blockquote{margin:0;font:300 italic clamp(23px,2.3vw,33px)/1.28 Fraunces,Georgia,serif;max-width:17em}
+.proof cite{display:block;margin-top:16px;font:400 14px Manrope,sans-serif;color:var(--mute);font-style:normal}
+
+/* menu: hover reveals the dish */
+.menu{padding-block:clamp(40px,6vw,90px) clamp(100px,13vw,180px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:46px}
+.head h2{font-size:clamp(44px,6vw,92px)}
+.head p{color:var(--mute);max-width:21em;margin:0}
+.dishes{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.dish{display:grid;grid-template-columns:70px minmax(0,1.3fr) minmax(0,1fr) auto;gap:24px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);position:relative;cursor:default}
+.dish .n{font:300 18px Fraunces,Georgia,serif;color:var(--mute)}
+.dish h3{font-size:clamp(32px,4.2vw,64px);transition:transform .6s var(--ease),color .4s}
+.dish p{color:#cfc6b2;margin:0;font-size:16px}
+.dish .tag{color:var(--pis);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.dish:hover h3,.dish:focus-within h3{transform:translateX(14px);color:var(--cop)}
+.dish .thumb{display:none}
+.float{position:fixed;left:0;top:0;z-index:25;width:300px;aspect-ratio:4/5;pointer-events:none;overflow:hidden;border-radius:2px;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .35s,transform .45s var(--ease)}
+.float.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.float img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.float img.on{opacity:1}
+
+/* bleed + visit */
+.bleed{height:min(88vh,760px);overflow:hidden;position:relative}
+.bleed img{width:100%;height:124%;object-fit:cover;position:absolute;top:-12%}
+.visit{padding-block:clamp(90px,11vw,160px)}
+.visit .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:start}
+.visit h2{font-size:clamp(20px,1.6vw,22px);font-family:Manrope,sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pis);margin-bottom:22px}
+.addr{display:inline-block;font:300 clamp(52px,7.4vw,118px)/.98 Fraunces,Georgia,serif;letter-spacing:-.03em;text-decoration:none}
+.addr em{display:block}
+.visit .det{margin-top:30px;color:#d9d0bc;font-size:17px;max-width:30em}
+.visit .cta{margin-top:34px}
+.phone{display:block;font:300 clamp(34px,3.4vw,48px) Fraunces,Georgia,serif;text-decoration:none;margin-bottom:26px}
+.phone:hover{color:var(--cop)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:11px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.today td{color:var(--cop);font-weight:700}
+
+/* shipping: one line of fact, one button */
+.ship{padding-block:0 clamp(100px,12vw,170px)}
+.ship-in{display:grid;grid-template-columns:auto minmax(0,30em);gap:clamp(28px,6vw,100px);align-items:center;justify-content:space-between;border-block:1px solid var(--line);padding-block:clamp(50px,6vw,90px)}
+.ship-n{display:flex;align-items:baseline;gap:.18em;font-family:Fraunces,Georgia,serif;font-weight:300;line-height:.8;letter-spacing:-.04em}
+.ship-n span{font-size:clamp(120px,16vw,240px);color:var(--ink)}
+.ship-n em{font-size:clamp(34px,4vw,60px);letter-spacing:-.015em}
+.ship-t p{margin:16px 0 30px;color:#e0d7c3;font-size:clamp(17px,1.4vw,19px)}
+
+/* reviews */
+.revs{padding-block:0 clamp(100px,12vw,170px)}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,20px) 10px;scroll-padding-inline:max(5vw,20px);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 min(460px,84vw);scroll-snap-align:start;margin:0;border-top:1px solid var(--cop);padding:30px 4px 0;display:flex;flex-direction:column;justify-content:space-between;min-height:280px}
+.rail blockquote{margin:0;font:300 clamp(21px,2vw,27px)/1.32 Fraunces,Georgia,serif}
+.rail figcaption{margin-top:26px;font-size:14px;color:var(--mute)}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:18px;transition:background .3s,color .3s}
+.arrows button:hover{background:var(--ink);color:var(--bg)}
+
+footer{border-top:1px solid var(--line);padding:clamp(60px,8vw,110px) 0 34px;overflow:hidden}
+footer .mark{font:italic 300 clamp(70px,15vw,230px)/.85 Fraunces,Georgia,serif;letter-spacing:-.04em;white-space:nowrap;color:var(--ink)}
+footer .mark span{color:var(--cop)}
+footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);margin-top:40px}
+.ship-n{flex-wrap:wrap;row-gap:.35em}
+.mbar{display:none}
+
+@media(max-width:900px){
+ nav a.u{display:none}
+ .facts{position:static;justify-content:flex-start;text-align:left;margin-bottom:22px;order:-1;gap:26px}
+ .hero::after{background:linear-gradient(0deg,rgba(21,16,9,.96) 10%,rgba(21,16,9,.55) 50%,rgba(21,16,9,.1) 100%)}
+ .hero .ph img{object-position:42% 60%}
+ .chap .txt{grid-template-columns:minmax(0,1fr);gap:8px}
+ .chap .num{font-size:64px}
+ .chap .bar{display:none}
+ .proof,.visit .grid{grid-template-columns:minmax(0,1fr)}
+ .proof .ph{aspect-ratio:1}
+ .dish{grid-template-columns:minmax(0,1fr);gap:8px;padding:28px 0}
+ .dish .n{display:none}
+ .dish .thumb{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:16px;border-radius:2px}
+ .float{display:none}
+ .ship-in{grid-template-columns:minmax(0,1fr)}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset:auto 10px 10px;z-index:40;padding:8px;border-radius:999px;background:rgba(21,16,9,.92);backdrop-filter:blur(8px);border:1px solid var(--line)}
+ .mbar .btn{min-height:46px;padding:0 10px}
+ footer{padding-bottom:96px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.say .wd{color:var(--ink)}.say .wd.hl{color:var(--cop)}}
+@media(min-width:901px){.hero::after{background:linear-gradient(90deg,rgba(21,16,9,.94) 0%,rgba(21,16,9,.8) 34%,rgba(21,16,9,.12) 66%,rgba(21,16,9,0) 80%),linear-gradient(0deg,rgba(21,16,9,.9) 0%,rgba(21,16,9,0) 32%),linear-gradient(180deg,rgba(21,16,9,.85) 0%,rgba(21,16,9,0) 20%)}}
+@media(max-width:900px){.hero{display:flex;flex-direction:column}.hero .ph{bottom:36%}.hero::after{background:linear-gradient(0deg,rgba(21,16,9,1) 36%,rgba(21,16,9,.72) 50%,rgba(21,16,9,.05) 78%,rgba(21,16,9,.35) 100%)}.hero .in{height:auto;flex:1;padding-bottom:22px}.hero p{margin:16px 0 20px}.hero .btn{padding:0 20px}.facts{order:0;width:min(1280px,100% - 40px);margin:0 auto 92px;gap:30px}.facts b{font-size:28px;margin-bottom:2px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+
+<nav id="nav"><div class="wrap"><a class="logo" href="#top">Saray Künefe<span>.</span></a><a class="u" href="#yolculuk">Ustanın elinden</a><a class="u" href="#lezzetler">Lezzetler</a><a class="u" href="#ziyaret">Ziyaret</a><a class="btn c" href="tel:+905315643111">Hemen ara</a></div></nav>
+
+<header class="hero" id="top">
+ <div class="ph"><img id="heroImg" src="img/tea.jpg" width="1152" height="864" alt="Bakır tabakta künefe, yanında ince belli bardakta çay" fetchpriority="high"></div>
+ <div class="in wrap">
+  <h1 id="h1" aria-label="Sabah kahvaltı, akşam çay, her saat künefe."><span class="line" aria-hidden="true"><span>Sabah kahvaltı,</span></span><span class="line" aria-hidden="true"><span>akşam çay,</span></span><span class="line" aria-hidden="true"><span><em>her saat künefe.</em></span></span></h1>
+  <p id="lead">Kuzeytepe'de çevre yolu üzerinde, geniş ve ferah bir salon. Kahvaltıdan gece künefesine kadar açığız.</p>
+  <div class="cta" id="cta">
+   <a class="btn c" href="https://wa.me/905315643111?text=Merhaba%2C%20web%20sitenizden%20yaz%C4%B1yorum.%20Bilgi%20almak%20istiyorum."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.4.2.5.3 0 .2 0 .7-.2 1.3z"/></svg>WhatsApp'tan yazın</a>
+   <a class="btn o" href="#ziyaret">Yol tarifi</a>
+  </div>
+ </div>
+ <div class="facts" id="facts"><div><b>4,9</b>Google puanı</div><div><b>200</b>yorum</div></div>
+</header>
+
+<main id="main">
+<section class="say"><div class="wrap"><p id="say">Kapı sabah yedide açılıyor. Önce yöresel kahvaltı, sonra tatlılar. Gece yarısını geçtiğinde ocakta <i>hâlâ künefe var.</i></p></div></section>
+
+<section class="chap" id="yolculuk" aria-label="Bir künefenin yolculuğu">
+ <div class="stage" id="stage">
+  <div class="top wrap"><span class="eyebrow">Ustanın elinden</span><h2 style="margin-top:14px">Bir künefenin yolculuğu</h2></div>
+  <div class="item"><div class="pic"><img src="img/hands.jpg" width="1152" height="864" alt="Usta elleriyle bakır tepsiye tel kadayıf yerleştiriyor, yanda bir kâse Hatay peyniri" loading="lazy"></div>
+   <div class="panel wrap"><div class="txt"><span class="num">01</span><div><h3>Tel tel kadayıf</h3><p>İncecik kadayıf tepsiye elle bastırılır, arasına Hatay peyniri konur.</p></div></div></div></div>
+  <div class="item"><div class="pic"><img src="img/fire.jpg" width="1152" height="864" alt="Közün üzerinde iki küçük bakır künefe tepsisi" loading="lazy"></div>
+   <div class="panel wrap"><div class="txt"><span class="num">02</span><div><h3>Ateşin üstünde</h3><p>Peynir içeride erir, kenarlar yavaş yavaş altın rengine döner.</p></div></div></div></div>
+  <div class="item"><div class="pic"><img src="img/syrup.jpg" width="1152" height="864" alt="Sıcak künefenin üstüne bakır cezveden şerbet dökülüyor, ortada toz Antep fıstığı" loading="lazy"></div>
+   <div class="panel wrap"><div class="txt"><span class="num">03</span><div><h3>Şerbet ve fıstık</h3><p>Ateşten inen künefeye şerbet, üstüne Antep fıstığı. Sonra beklemeden masanıza.</p></div></div></div></div>
+  <div class="bar" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+ </div>
+</section>
+
+<section class="proof wrap">
+ <div class="ph"><img id="proofImg" src="img/pistachio.jpg" width="1024" height="1024" alt="Şerbetli kadayıfın üzerinde toz Antep fıstığı, yakın çekim" loading="lazy"></div>
+ <div>
+  <div class="big rv">4<span>,</span>9</div>
+  <div class="src rv"><span class="st" aria-hidden="true">★</span><span>200 Google yorumunun ortalaması</span></div>
+  <blockquote class="rv">“Künefesi tek kelimeyle muhteşem; çıtır çıtır, tam kıvamında ve kullanılan malzemelerin kalitesi ilk lokmadan belli oluyor.”<cite>Nazan K., Google yorumu</cite></blockquote>
+ </div>
+</section>
+
+<section class="menu" id="lezzetler"><div class="wrap">
+ <div class="head rv"><h2>Masada<br><em>ne var?</em></h2><p>Misafirlerimizin en çok söz ettikleri. Güncel fiyatlar için WhatsApp'tan yazın.</p></div>
+ <ul class="dishes" id="dishes">
+  <li class="dish" data-img="0" tabindex="0"><span class="n">01</span><img class="thumb" src="img/syrup.jpg" alt="" loading="lazy"><h3>Künefe</h3><p>Sıcacık, çıtır ve bol peynirli. Şerbeti ağırlaştırmaz.</p><span class="tag">Klasik</span></li>
+  <li class="dish" data-img="1" tabindex="0"><span class="n">02</span><img class="thumb" src="img/tea.jpg" alt="" loading="lazy"><h3>Kahvaltı</h3><p>Yöresel ürünlerden, sabah yediden itibaren.</p><span class="tag">Sabah</span></li>
+  <li class="dish" data-img="2" tabindex="0"><span class="n">03</span><img class="thumb" src="img/pistachio.jpg" alt="" loading="lazy"><h3>Baklava ve pasta</h3><p>Künefenin yanında taze tatlılar.</p><span class="tag">Tatlı</span></li>
+ </ul>
+</div></section>
+<div class="float" id="float" aria-hidden="true"><img src="img/syrup.jpg" alt=""><img src="img/tea.jpg" alt=""><img src="img/pistachio.jpg" alt=""></div>
+
+<section class="ship" id="ozel" aria-label="Kahvaltıdan gece yarısına"><div class="wrap ship-in rv">
+ <div class="ship-n"><span style="font-size:clamp(84px,11vw,170px)">07:00</span><em>'de ocak yanıyor</em></div>
+ <div class="ship-t">
+  <span class="eyebrow">Kahvaltıdan gece yarısına</span>
+  <p>Her gün sabah yediden gece yarım saat geçene kadar açığız. Yola yakınız; aileyle ya da kalabalık gelecekseniz önceden yazın, masanızı hazırlayalım.</p>
+  <a class="btn c" href="https://wa.me/905315643111?text=Merhaba%2C%20web%20sitenizden%20yaz%C4%B1yorum.%20Bilgi%20almak%20istiyorum.">WhatsApp'tan yazın</a>
+ </div>
+</div></section>
+
+<section class="revs" id="yorumlar">
+ <div class="head wrap rv"><h2>Misafirlerimiz<br><em>ne diyor?</em></h2><div class="arrows"><button id="prev" aria-label="Önceki yorum">←</button><button id="next" aria-label="Sonraki yorum">→</button></div></div>
+ <div class="rail" id="rail" tabindex="0" aria-label="Google yorumları">
+  <figure><blockquote>“Defalarca geldim ve her seferinde aynı kaliteyi buldum. Künefesi her zaman sıcacık, çıtır ve bol peynirli geliyor.”</blockquote><figcaption>Okay K. · Google yorumu</figcaption></figure>
+  <figure><blockquote>“Hatay'da, Antakya'da künefe yiyebileceğiniz en iyi işletme. Geniş ve ferah bir oturum alanı var.”</blockquote><figcaption>Ali Ç. · Google yorumu</figcaption></figure>
+  <figure><blockquote>“Baklava, pasta ve diğer Türk tatlıları hem çok taze hem de inanılmaz lezzetliydi.”</blockquote><figcaption>Necip C. · Google yorumu</figcaption></figure>
+ </div>
+</section>
+
+<div class="bleed" aria-hidden="true"><img id="bleedImg" src="img/syrup.jpg" width="1152" height="864" alt="" loading="lazy"></div>
+
+<section class="visit" id="ziyaret"><div class="wrap grid">
+ <div>
+  <h2>Bizi bulun</h2>
+  <a class="addr u" href="https://www.google.com/maps?cid=4828020013421892414">Kuzeytepe, <em>Antakya</em></a>
+  <p class="det">Kuzeytepe Mahallesi, Çevre Yolu üzeri, 114/1.</p>
+  <div class="cta"><a class="btn c" href="https://www.google.com/maps?cid=4828020013421892414">Yol tarifi al</a><a class="btn o" href="https://wa.me/905315643111?text=Merhaba%2C%20web%20sitenizden%20yaz%C4%B1yorum.%20Bilgi%20almak%20istiyorum.">WhatsApp'tan yazın</a></div>
+ </div>
+ <div>
+  <a class="phone" href="tel:+905315643111">0531 564 31 11</a>
+  <table id="hrs" aria-label="Çalışma saatleri"></table>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="mark" aria-hidden="true" style="font-size:clamp(46px,11.2vw,230px)">Saray Künefe<span>.</span></div>
+ <div class="row"><span>Kuzeytepe Saray Künefe · Kuzeytepe, Antakya</span><span>Bu sayfa işletmeye özel hazırlanmış bir tasarım taslağıdır. Görseller temsilidir.</span></div>
+</div></footer>
+
+<div class="mbar"><a class="btn c" href="https://wa.me/905315643111?text=Merhaba%2C%20web%20sitenizden%20yaz%C4%B1yorum.%20Bilgi%20almak%20istiyorum.">WhatsApp</a><a class="btn o" href="tel:+905315643111">Ara</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+ // opening hours, today highlighted
+ const h=[["Pazartesi","07:00 – 00:30"],["Salı","07:00 – 00:30"],["Çarşamba","07:00 – 00:30"],["Perşembe","07:00 – 00:30"],["Cuma","07:00 – 00:30"],["Cumartesi","07:00 – 00:30"],["Pazar","07:00 – 00:30"]];
+ const t=(new Date().getDay()+6)%7;
+ document.getElementById('hrs').innerHTML=h.map((r,i)=>`<tr${i===t?' class="today"':''}><td>${r[0]}${i===t?' · bugün':''}</td><td>${r[1]}</td></tr>`).join('');
+
+ // nav: solid after the hero, hides on scroll down
+ const nav=document.getElementById('nav');let last=0;
+ const onScroll=()=>{const y=scrollY;nav.classList.toggle('solid',y>60);nav.classList.toggle('hide',y>innerHeight&&y>last);last=y};
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+ // review rail
+ const rail=document.getElementById('rail');
+ const step=d=>rail.scrollBy({left:d*(rail.firstElementChild.offsetWidth+20),behavior:'smooth'});
+ document.getElementById('prev').addEventListener('click',()=>step(-1));
+ document.getElementById('next').addEventListener('click',()=>step(1));
+ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+ // statement: split into words (the sentence stays readable as plain text for assistive tech)
+ const say=document.getElementById('say');
+ say.setAttribute('aria-label',say.textContent.replace(/\s+/g,' ').trim());
+ const words=[];
+ [...say.childNodes].forEach(n=>{const hl=n.nodeType===1;const f=document.createDocumentFragment();
+  n.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(p);return}const s=document.createElement('span');s.className='wd'+(hl?' hl':'');s.setAttribute('aria-hidden','true');s.textContent=p;words.push(s);f.append(s)});
+  n.replaceWith(f)});
+
+ // dish hover image (fine pointers only)
+ const fl=document.getElementById('float'),fimgs=[...fl.querySelectorAll('img')];
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  let x=0,y=0,cx=0,cy=0,raf=0;
+  const loop=()=>{cx+=(x-cx)*.14;cy+=(y-cy)*.14;fl.style.left=cx+'px';fl.style.top=cy+'px';raf=Math.abs(x-cx)+Math.abs(y-cy)>.5?requestAnimationFrame(loop):0};
+  document.querySelectorAll('.dish').forEach(d=>{
+   d.addEventListener('mouseenter',e=>{fimgs.forEach((im,i)=>im.classList.toggle('on',i==d.dataset.img));fl.classList.add('on');if(!cx){cx=e.clientX;cy=e.clientY}});
+   d.addEventListener('mousemove',e=>{x=e.clientX+170;y=e.clientY;if(!raf)raf=requestAnimationFrame(loop)});
+   d.addEventListener('mouseleave',()=>fl.classList.remove('on'));
+  });
+  addEventListener('blur',()=>fl.classList.remove('on'));
+ }
+
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce||!window.gsap||!window.ScrollTrigger){words.forEach(w=>w.classList.add('on'))}
+ else{
+  gsap.registerPlugin(ScrollTrigger);
+  // Lenis: the single smooth-scroll engine, driven by GSAP's ticker
+  if(window.Lenis){
+   const lenis=new Lenis({lerp:.09});
+   lenis.on('scroll',ScrollTrigger.update);
+   gsap.ticker.add(time=>lenis.raf(time*1000));
+   gsap.ticker.lagSmoothing(0);
+   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(el){e.preventDefault();lenis.scrollTo(el,{offset:-70})}}));
+  }
+
+  // hero intro
+  const tl=gsap.timeline({defaults:{ease:'expo.out'}});
+  tl.from('#heroImg',{scale:1.18,duration:2.6,ease:'power3.out'},0)
+    .from('.hero .ph',{clipPath:'inset(12% 8% 12% 40%)',duration:1.8,ease:'expo.inOut'},0)
+    .from('#h1 .line > span',{yPercent:110,duration:1.3,stagger:.1},.7)
+    .from(['#lead','#cta','#facts'],{y:24,opacity:0,stagger:.1,duration:1},1.2)
+    .from('#nav .wrap',{autoAlpha:0,y:-16,duration:1},1.1);
+  gsap.to('#heroImg',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  // statement: words light up with the scroll
+  ScrollTrigger.create({trigger:'#say',start:'top 78%',end:'bottom 42%',scrub:true,onUpdate:s=>{const n=Math.round(s.progress*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n))}});
+
+  // chapters: pin the stage, each next photo is uncovered from its foot upward
+  const mm=gsap.matchMedia();
+  mm.add('(min-height:600px)',()=>{
+   const chap=document.getElementById('yolculuk');chap.classList.add('live');
+   const items=gsap.utils.toArray('.chap .item'),bars=gsap.utils.toArray('.chap .bar b');
+   gsap.set(items.slice(1),{clipPath:'inset(100% 0% 0% 0%)'});
+   gsap.set(items.slice(1).map(i=>i.querySelector('img')),{scale:1.12});
+   gsap.set(items.slice(1).map(i=>i.querySelector('.txt')),{autoAlpha:0,y:30});
+   const ctl=gsap.timeline({scrollTrigger:{trigger:'#stage',start:'top top',end:'+='+(items.length*85)+'%',pin:true,scrub:.6,anticipatePin:1}});
+   ctl.to(bars[0],{scaleY:1,duration:1,ease:'none'});
+   items.slice(1).forEach((it,k)=>{
+    const prev=items[k];
+    ctl.to(it,{clipPath:'inset(0% 0% 0% 0%)',duration:1,ease:'power2.inOut'})
+       .to(it.querySelector('img'),{scale:1,duration:1.4,ease:'power2.out'},'<')
+       .to(prev.querySelector('.txt'),{autoAlpha:0,y:-30,duration:.4},'<')
+       .to(it.querySelector('.txt'),{autoAlpha:1,y:0,duration:.5},'<.5')
+       .to(bars[k+1],{scaleY:1,duration:1,ease:'none'},'<');
+   });
+   ctl.to({},{duration:.4});
+   return()=>{chap.classList.remove('live');gsap.set(items,{clearProps:'all'})};
+  });
+
+  // reveals and quiet parallax inside frames
+  gsap.utils.toArray('.rv').forEach(el=>gsap.from(el,{y:50,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 86%'}}));
+  gsap.fromTo('#proofImg',{yPercent:-8},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.proof',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.fromTo('#bleedImg',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'.bleed',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('.dish',{y:40,opacity:0,stagger:.1,duration:1,ease:'expo.out',scrollTrigger:{trigger:'#dishes',start:'top 85%'}});
+  gsap.from('footer .mark',{yPercent:60,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'footer',start:'top 90%'}});
+  addEventListener('load',()=>ScrollTrigger.refresh());
+  document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
+ }
+}
+</script>
+</body>
+</html>
